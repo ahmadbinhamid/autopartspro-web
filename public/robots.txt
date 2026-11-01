@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://autopartspro.au/sitemap.xml
+Sitemap: https://partsmanager.com.au/sitemap.xml

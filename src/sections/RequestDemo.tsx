@@ -30,7 +30,7 @@ export function RequestDemo() {
               See it running on your own catalogue
             </h2>
             <p className="mt-4 text-base leading-relaxed text-fg-muted sm:text-lg">
-              Tell us a bit about your business and we'll set up a short call to show AutoPartsPro
+              Tell us a bit about your business and we'll set up a short call to show Parts Manager
               working against your actual eBay, Google Shopping and storefront listings.
             </p>
 

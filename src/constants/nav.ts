@@ -8,4 +8,4 @@ export const NAV_LINKS = [
 export const DEMO_HREF = "/#demo";
 
 // No self-serve signup on the dashboard, so other CTAs point at #demo instead.
-export const DASHBOARD_LOGIN_URL = "https://app.autopartspro.au/login";
+export const DASHBOARD_LOGIN_URL = "https://app.partsmanager.com.au/login";

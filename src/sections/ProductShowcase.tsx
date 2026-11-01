@@ -36,7 +36,7 @@ export function ProductShowcase() {
               <span className="h-2.5 w-2.5 rounded-full bg-danger/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-fg-muted/40" />
               <span className="h-2.5 w-2.5 rounded-full bg-ok/70" />
-              <span className="ml-3 rounded-md bg-bg px-3 py-1 text-[11px] text-fg-muted">app.autopartspro.au/dashboard</span>
+              <span className="ml-3 rounded-md bg-bg px-3 py-1 text-[11px] text-fg-muted">app.partsmanager.com.au/dashboard</span>
             </div>
 
             <div className="flex">

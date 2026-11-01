@@ -8,7 +8,7 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "We oversold three times in one month before switching. Since AutoPartsPro started tracking stock across eBay and Google, that's gone completely. Zero, every month since.",
+      "We oversold three times in one month before switching. Since Parts Manager started tracking stock across eBay and Google, that's gone completely. Zero, every month since.",
     name: "Marcus Webb",
     role: "Owner, Ironclad Auto Parts",
     initials: "MW",

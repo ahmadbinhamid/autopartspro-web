@@ -51,7 +51,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-          <p className="text-xs text-fg-muted">© {new Date().getFullYear()} AutoPartsPro. All rights reserved.</p>
+          <p className="text-xs text-fg-muted">© {new Date().getFullYear()} Parts Manager. All rights reserved.</p>
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {NAV_LINKS.map((link) => (
               <a key={link.href} href={link.href} className="text-xs text-fg-muted hover:text-accent">

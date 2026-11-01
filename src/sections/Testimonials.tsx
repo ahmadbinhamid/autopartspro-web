@@ -10,7 +10,7 @@ export function Testimonials() {
   return (
     <section className="bg-bg-2/40 py-24 sm:py-32">
       <Container>
-        <SectionHeading eyebrow="Sellers on AutoPartsPro" title="Ask anyone who's stopped overselling" />
+        <SectionHeading eyebrow="Sellers on Parts Manager" title="Ask anyone who's stopped overselling" />
 
         <div ref={ref} className="stagger mt-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {TESTIMONIALS.map((t) => (

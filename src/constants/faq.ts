@@ -5,7 +5,7 @@ export type FaqItem = {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "Which marketplaces does AutoPartsPro actually sync with?",
+    question: "Which marketplaces does Parts Manager actually sync with?",
     answer:
       "eBay and Google Shopping today, plus a branded storefront on your own domain. All three read and write the same inventory, so your stock count never falls out of sync. New channels ship as adapters, so your catalogue doesn't need to move when a new one lands.",
   },

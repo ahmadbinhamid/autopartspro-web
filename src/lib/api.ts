@@ -1,5 +1,5 @@
 // Talks directly to pha-dashboard's backend — this site has no backend of
-// its own. Every other AutoPartsPro frontend (the dashboard app, the
+// its own. Every other Parts Manager frontend (the dashboard app, the
 // storefront) already sends its transactional/notification email through
 // that same API rather than standing up its own mail sending, so the demo
 // request form follows the same pattern instead of introducing a second

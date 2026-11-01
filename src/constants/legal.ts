@@ -8,7 +8,7 @@ export const PRIVACY_PATH = "/privacy";
 export const TERMS_PATH = "/terms";
 // Meta's Data Deletion Instructions URL points at this privacy section.
 const DATA_DELETION_ANCHOR = "data-deletion";
-const DATA_DELETION_URL = `autopartspro.au${PRIVACY_PATH}#${DATA_DELETION_ANCHOR}`;
+const DATA_DELETION_URL = `partsmanager.com.au${PRIVACY_PATH}#${DATA_DELETION_ANCHOR}`;
 
 export type LegalSection = {
   id: string;
@@ -29,10 +29,10 @@ export type LegalDocumentContent = {
 export const PRIVACY_POLICY: LegalDocumentContent = {
   title: "Privacy Policy",
   metaDescription:
-    "How AutoPartsPro collects, uses, stores and protects personal information, including data received from eBay, Google and Meta.",
+    "How Parts Manager collects, uses, stores and protects personal information, including data received from eBay, Google and Meta.",
   path: PRIVACY_PATH,
   intro: [
-    'This Privacy Policy explains how AutoPartsPro ("AutoPartsPro", "we", "us" or "our") collects, uses, discloses and protects personal information when you visit autopartspro.au, request a demo, or use the AutoPartsPro dashboard, storefront and marketplace integrations (together, the "Service").',
+    'This Privacy Policy explains how Parts Manager ("Parts Manager", "we", "us" or "our") collects, uses, discloses and protects personal information when you visit partsmanager.com.au, request a demo, or use the Parts Manager dashboard, storefront and marketplace integrations (together, the "Service").',
     "We handle personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles. By using the Service you agree to the practices described in this policy.",
   ],
   sections: [
@@ -68,7 +68,7 @@ export const PRIVACY_POLICY: LegalDocumentContent = {
       id: "marketplace-integrations",
       heading: "Marketplace and platform integrations",
       paragraphs: [
-        "When you connect a sales channel, you authorise AutoPartsPro to access that platform on your behalf. We only request the permissions needed to publish and update listings, read orders and keep stock in sync, and we use data received from each platform solely to provide those features to you.",
+        "When you connect a sales channel, you authorise Parts Manager to access that platform on your behalf. We only request the permissions needed to publish and update listings, read orders and keep stock in sync, and we use data received from each platform solely to provide those features to you.",
         "eBay: we access your eBay seller account to create and update listings, read orders and adjust quantities. Your use of eBay remains subject to eBay's own user agreement and privacy notice.",
         "Google: we access Google Merchant Center to manage product data and availability. Our use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.",
         "Meta (Facebook and Instagram): when you connect a Meta business account, we receive your business, catalogue and page identifiers and an access token, which we use only to create, update and remove products in your Meta commerce catalogue and to read related sync status. We do not access your personal profile, friends, messages or advertising data, and we do not share Meta platform data with third parties except as needed to provide the Service.",
@@ -79,7 +79,7 @@ export const PRIVACY_POLICY: LegalDocumentContent = {
       id: "acting-for-sellers",
       heading: "Data we process on behalf of sellers",
       paragraphs: [
-        "Sellers who use AutoPartsPro control the personal information of their own customers, such as buyers who place orders through a storefront or marketplace. We process that information on the seller's instructions to fulfil orders and sync channels. If you are a buyer and want to access or correct your information, please contact the seller you purchased from; we will assist them in responding.",
+        "Sellers who use Parts Manager control the personal information of their own customers, such as buyers who place orders through a storefront or marketplace. We process that information on the seller's instructions to fulfil orders and sync channels. If you are a buyer and want to access or correct your information, please contact the seller you purchased from; we will assist them in responding.",
       ],
     },
     {
@@ -129,7 +129,7 @@ export const PRIVACY_POLICY: LegalDocumentContent = {
         "To disconnect Meta (Facebook and Instagram) and delete the data we received from it:",
       ],
       items: [
-        "Sign in to the AutoPartsPro dashboard with a user who can manage integrations.",
+        "Sign in to the Parts Manager dashboard with a user who can manage integrations.",
         "Go to Settings, then Integrations, then Meta.",
         "Click Disconnect and confirm.",
       ],
@@ -139,7 +139,7 @@ export const PRIVACY_POLICY: LegalDocumentContent = {
       id: "other-deletion-requests",
       heading: "Other ways to delete your data",
       paragraphs: [
-        "You can also remove AutoPartsPro from Meta directly, under Business Integrations in your Facebook settings or Integrations in Meta Business Suite. Our stored token stops working straight away; email us and we will delete the stored connection details within 30 days.",
+        "You can also remove Parts Manager from Meta directly, under Business Integrations in your Facebook settings or Integrations in Meta Business Suite. Our stored token stops working straight away; email us and we will delete the stored connection details within 30 days.",
         `To disconnect eBay or Google, or to delete your entire account, email ${LEGAL_CONTACT_EMAIL} from your account email address with the subject "Data deletion request" and say what you want deleted. We may need to verify your identity, and will confirm by email once deletion is complete, within 30 days. You can also revoke access yourself from your eBay account settings or Google account permissions.`,
         "Deleting your account removes your users, catalogue, images, orders, customer records and channel connections. Records we must keep by law, such as tax invoices, are kept only as long as the law requires, and backup copies are deleted as those backups expire.",
         "Products already published to Meta, eBay or Google belong to your account on that platform and stay there until you remove them, for example in Meta Commerce Manager.",
@@ -172,10 +172,10 @@ export const PRIVACY_POLICY: LegalDocumentContent = {
 export const TERMS_OF_SERVICE: LegalDocumentContent = {
   title: "Terms of Service",
   metaDescription:
-    "The terms that govern access to and use of the AutoPartsPro website, dashboard, storefront and marketplace integrations.",
+    "The terms that govern access to and use of the Parts Manager website, dashboard, storefront and marketplace integrations.",
   path: TERMS_PATH,
   intro: [
-    'These Terms of Service ("Terms") govern your access to and use of autopartspro.au and the AutoPartsPro dashboard, storefront and marketplace integrations (together, the "Service"), provided by AutoPartsPro ("we", "us" or "our").',
+    'These Terms of Service ("Terms") govern your access to and use of partsmanager.com.au and the Parts Manager dashboard, storefront and marketplace integrations (together, the "Service"), provided by Parts Manager ("we", "us" or "our").',
     'By creating an account, accessing or using the Service, you agree to these Terms on behalf of yourself and the business you represent ("you"). If you do not agree, do not use the Service.',
   ],
   sections: [
@@ -193,7 +193,7 @@ export const TERMS_OF_SERVICE: LegalDocumentContent = {
       id: "the-service",
       heading: "The Service",
       paragraphs: [
-        "AutoPartsPro lets you manage a parts catalogue, inventory, pricing and orders in one place and sync them with your storefront and third-party marketplaces such as eBay, Google Shopping and, once available on your account, Meta (Facebook and Instagram). We may add, change or remove features over time, and will give reasonable notice of changes that materially reduce the Service.",
+        "Parts Manager lets you manage a parts catalogue, inventory, pricing and orders in one place and sync them with your storefront and third-party marketplaces such as eBay, Google Shopping and, once available on your account, Meta (Facebook and Instagram). We may add, change or remove features over time, and will give reasonable notice of changes that materially reduce the Service.",
       ],
     },
     {
