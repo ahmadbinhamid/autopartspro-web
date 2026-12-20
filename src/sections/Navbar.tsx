@@ -7,15 +7,7 @@ import { NAV_LINKS, DASHBOARD_LOGIN_URL, DEMO_HREF } from "@/constants/nav";
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // The sheet covers the viewport, so lock body scroll while it's open.
   useEffect(() => {
@@ -30,12 +22,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "border-b border-border bg-bg/80 backdrop-blur-lg" : "border-b border-transparent bg-transparent",
-      )}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg">
       <Container className="flex h-18 items-center justify-between">
         <a href="/" className="shrink-0">
           <Logo />
@@ -43,7 +30,7 @@ export function Navbar() {
 
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link text-sm font-medium text-fg/70 hover:text-fg">
+            <a key={link.href} href={link.href} className="text-base font-medium text-fg-muted hover:text-fg">
               {link.label}
             </a>
           ))}
@@ -53,7 +40,7 @@ export function Navbar() {
           <ButtonLink href={DASHBOARD_LOGIN_URL} variant="ghost" size="sm">
             Sign in
           </ButtonLink>
-          <ButtonLink href={DEMO_HREF} size="sm" className="shine">
+          <ButtonLink href={DEMO_HREF} size="sm">
             Request a demo
           </ButtonLink>
         </div>
@@ -63,18 +50,17 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg-2 text-fg"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-bg-2 text-fg"
           >
             <Menu className="h-5 w-5" />
           </button>
         </div>
       </Container>
 
-      {/* Mobile sheet */}
       <div
         className={cn(
-          "fixed inset-0 z-50 bg-bg transition-opacity duration-300 lg:hidden",
-          mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+          "fixed inset-0 z-50 bg-bg transition-all duration-300 lg:hidden",
+          mobileOpen ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
         <Container className="flex h-18 items-center justify-between">
@@ -83,7 +69,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg-2 text-fg"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-bg-2 text-fg"
           >
             <X className="h-5 w-5" />
           </button>

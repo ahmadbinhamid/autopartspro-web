@@ -8,7 +8,7 @@ export function Logo({ className, wordmarkClassName }: { className?: string; wor
     <div className={cn("flex items-center gap-2.5", className)}>
       <img src="/branding/logo-mark.png" alt="" className="h-9 w-auto shrink-0" />
       <span className={cn("font-display text-xl font-bold tracking-tight text-fg", wordmarkClassName)}>
-        Parts<span className="text-accent">Manager</span>
+        Parts<span className="text-accent-strong">Manager</span>
       </span>
     </div>
   );

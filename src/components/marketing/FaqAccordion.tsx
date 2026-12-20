@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
-import type { FaqItem } from "@/constants/faq";
+import type { FaqItem } from "@/types/marketing";
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-border rounded-2xl border border-border bg-bg-2/30">
+    <div className="divide-y divide-border border-y border-border">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         return (
@@ -16,11 +16,11 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : index)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-7"
+              className="flex w-full items-center justify-between gap-4 py-5 text-left"
             >
-              <span className="text-[0.95rem] font-semibold text-fg">{item.question}</span>
+              <span className="text-lg font-semibold text-fg">{item.question}</span>
               <ChevronDown
-                className={cn("h-4.5 w-4.5 shrink-0 text-fg-muted transition-transform duration-300", isOpen && "rotate-180 text-accent")}
+                className={cn("h-4.5 w-4.5 shrink-0 text-fg-muted transition-transform duration-300", isOpen && "rotate-180")}
               />
             </button>
             <div
@@ -30,7 +30,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-fg-muted sm:px-7">{item.answer}</p>
+                <p className="max-w-2xl pb-6 text-base leading-relaxed text-fg-muted">{item.answer}</p>
               </div>
             </div>
           </div>
