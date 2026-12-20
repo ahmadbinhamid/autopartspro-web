@@ -1,10 +1,19 @@
-// Single source of truth for the site's own identity in meta tags and
-// structured data, so index.html's static <meta> tags and the JSON-LD
-// SeoJsonLd component (see components/marketing/SeoJsonLd.tsx) can't drift
-// from each other. index.html still hardcodes its own copies for the tags
-// that must work before any JS runs (title, description, OG/Twitter) —
-// this file is for the values React itself needs at runtime.
+// src/constants/seo.ts
+// Title, description and search settings for every page on the site.
+import { FAQ_ITEMS } from "@/constants/faq";
+import { LANDING_PAGES } from "@/constants/landingPages";
+import { PRIVACY_POLICY, TERMS_OF_SERVICE } from "@/constants/legal";
+import type { PageMeta } from "@/types/marketing";
+
 export const SITE_URL = "https://partsmanager.com.au";
 export const SITE_NAME = "Parts Manager";
 export const SITE_DESCRIPTION =
-  "Parts Manager syncs inventory, pricing and orders across eBay, Google Shopping and your own storefront, so auto parts sellers can manage every channel from one dashboard and stop overselling for good.";
+  "Software for wreckers and car parts sellers. Keep one stock count and sell every part on eBay, Google, your own website and over the counter.";
+export const NOT_FOUND_PATH = "/404";
+
+export const PAGES: PageMeta[] = [
+  { path: "/", title: "Car Parts Software for Wreckers and Sellers", description: SITE_DESCRIPTION, faqs: FAQ_ITEMS },
+  ...LANDING_PAGES.map(({ path, title, description, faqs, navLabel }) => ({ path, title, description, faqs, breadcrumb: navLabel })),
+  ...[PRIVACY_POLICY, TERMS_OF_SERVICE].map(({ path, title, metaDescription }) => ({ path, title, description: metaDescription })),
+  { path: NOT_FOUND_PATH, title: "Page not found", description: "This page does not exist.", noIndex: true },
+];

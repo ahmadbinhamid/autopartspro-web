@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { submitDemoRequest, ApiError } from "@/lib/api";
 
 const fieldClass =
-  "w-full rounded-xl border border-border bg-bg-2/60 px-4 py-3 text-[0.95rem] text-fg placeholder:text-fg-muted/70 transition-colors focus:border-accent/50 focus:bg-bg focus:outline-none disabled:opacity-60";
+  "w-full rounded-xl border border-border bg-bg-2/60 px-4 py-3 text-base text-fg placeholder:text-fg-muted/70 transition-colors focus:border-accent/50 focus:bg-bg focus:outline-none disabled:opacity-60";
 const labelClass = "mb-2 block text-sm font-semibold text-fg";
 
 export function DemoRequestForm() {
@@ -83,7 +84,7 @@ export function DemoRequestForm() {
             id="demo-phone"
             name="phone"
             type="tel"
-            placeholder="(555) 012-3456"
+            placeholder="0400 000 000"
             disabled={submitting}
             className={fieldClass}
           />
@@ -113,7 +114,7 @@ export function DemoRequestForm() {
           id="demo-message"
           name="message"
           rows={3}
-          placeholder="e.g. We list on eBay and Google manually and keep overselling."
+          placeholder="e.g. We run a yard and keep selling parts twice on eBay and our website."
           disabled={submitting}
           className={`${fieldClass} resize-none`}
         />
@@ -123,11 +124,7 @@ export function DemoRequestForm() {
         <p className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="shine flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-[0.95rem] font-semibold text-accent-fg shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:pointer-events-none disabled:opacity-60"
-      >
+      <Button type="submit" size="lg" disabled={submitting} className="w-full">
         {submitting ? (
           <>
             <Loader2 className="h-4.5 w-4.5 animate-spin" />
@@ -135,11 +132,11 @@ export function DemoRequestForm() {
           </>
         ) : (
           <>
-            Request My Demo
+            Request a demo
             <ArrowRight className="h-4.5 w-4.5" />
           </>
         )}
-      </button>
+      </Button>
       <p className="text-center text-xs text-fg-muted">We'll get back to you within one business day.</p>
     </form>
   );

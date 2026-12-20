@@ -1,27 +1,23 @@
-import { SeoJsonLd } from "@/components/marketing/SeoJsonLd";
-import { Hero } from "@/sections/Hero";
-import { LogosStrip } from "@/sections/LogosStrip";
-import { Features } from "@/sections/Features";
-import { HowItWorks } from "@/sections/HowItWorks";
-import { ProductShowcase } from "@/sections/ProductShowcase";
-import { Testimonials } from "@/sections/Testimonials";
-import { RequestDemo } from "@/sections/RequestDemo";
+import { DoubleSale } from "@/sections/DoubleSale";
 import { Faq } from "@/sections/Faq";
-import { CtaBanner } from "@/sections/CtaBanner";
+import { Features } from "@/sections/Features";
+import { GettingStarted } from "@/sections/GettingStarted";
+import { Hero } from "@/sections/Hero";
+import { HowItWorks } from "@/sections/HowItWorks";
+import { RequestDemo } from "@/sections/RequestDemo";
+import { WhoItsFor } from "@/sections/WhoItsFor";
 
 export function HomePage() {
   return (
     <>
-      <SeoJsonLd />
       <Hero />
-      <LogosStrip />
-      <Features />
+      <DoubleSale />
+      <WhoItsFor />
       <HowItWorks />
-      <ProductShowcase />
-      <Testimonials />
-      <RequestDemo />
+      <Features />
+      <GettingStarted />
       <Faq />
-      <CtaBanner />
+      <RequestDemo />
     </>
   );
 }

@@ -18,10 +18,7 @@ export type ButtonLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   size?: ButtonSize;
 };
 
-// A same-page anchor rendered with button styling — every CTA on this site
-// links to an in-page section (#pricing, #features, the signup form) or the
-// dashboard's own /login, never a client-routed page, so a plain <a> covers
-// every case here without pulling in a router.
+// Every CTA is an in-page anchor or the login URL, so a plain <a> is enough.
 export const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(function ButtonLink(
   { className, variant = "primary", size = "md", ...props },
   ref,

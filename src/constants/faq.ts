@@ -1,37 +1,40 @@
-export type FaqItem = {
-  question: string;
-  answer: string;
-};
+// src/constants/faq.ts
+// Shown on the page and reused for the FAQ structured data.
+import type { FaqItem } from "@/types/marketing";
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "Which marketplaces does Parts Manager actually sync with?",
+    question: "Which places can I sell through?",
     answer:
-      "eBay and Google Shopping today, plus a branded storefront on your own domain. All three read and write the same inventory, so your stock count never falls out of sync. New channels ship as adapters, so your catalogue doesn't need to move when a new one lands.",
+      "eBay, Google Shopping, Facebook and Instagram, your own website and your counter. They all work from the same stock count.",
   },
   {
-    question: "How does it stop overselling specifically?",
+    question: "How does it stop me selling a part twice?",
     answer:
-      "Every order, whether it comes from a marketplace or your own storefront's checkout, decrements one shared stock count in real time. When a listing hits zero, it's paused everywhere else automatically, not just on the channel that sold out.",
+      "Every sale takes from one stock count. When an eBay, website or counter order comes in, the count drops and Parts Manager updates your other channels, so a part that is gone stops being offered.",
   },
   {
-    question: "Can I control what my staff can see and do?",
+    question: "Can it import my existing eBay listings?",
     answer:
-      "Yes. Roles and permissions are set per organisation and can be as specific as issuing refunds or editing pricing, rather than a single blanket admin or staff toggle.",
+      "Not automatically today. Your eBay orders come in by themselves, but parts are added to Parts Manager and listed from there. Tell us how big your catalogue is and we will plan the move with you.",
   },
   {
-    question: "Do I need a separate platform for my own storefront?",
+    question: "Do I need a separate website?",
     answer:
-      "No. A branded storefront on your own domain is included and pulls from the exact same inventory as every marketplace listing, so you manage one catalogue everywhere you sell.",
+      "No. You get an online parts store on your own domain. Shoppers can search by vehicle, pay by card and chat with you.",
   },
   {
-    question: "Is there a contract, or can I cancel anytime?",
+    question: "Can I control what my staff see?",
     answer:
-      "Starter and Growth are billed month to month with no lock-in contract. Scale plans are set up directly with your team, with terms built for multi-location operations.",
+      "Yes. You decide per role, down to details like who can issue refunds, change prices or see revenue. The activity log shows who did what.",
   },
   {
-    question: "How long does it take to get my catalogue live?",
+    question: "Does it work on a phone?",
     answer:
-      "Most sellers import their existing eBay and Google catalogue and are syncing stock within a day. Our onboarding team handles the first channel connection with you on Growth and Scale plans.",
+      "Yes. Use it on the web from any device, and use the mobile app in the yard to add parts, scan shelf tags and check stock.",
+  },
+  {
+    question: "What does it cost?",
+    answer: "Tell us about your business in the demo request and we will give you a price for it.",
   },
 ];

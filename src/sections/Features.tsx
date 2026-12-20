@@ -1,31 +1,28 @@
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Container } from "@/components/ui/container";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { FEATURES } from "@/constants/features";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { FEATURE_GROUPS } from "@/constants/featureGroups";
 
 export function Features() {
-  const ref = useScrollReveal<HTMLDivElement>();
-
   return (
-    <section id="features" className="py-24 sm:py-32">
+    <section id="features" className="py-20 sm:py-28">
       <Container>
-        <SectionHeading
-          eyebrow="Everything, one dashboard"
-          title="Built for the way parts actually sell"
-          description="Every workflow here starts from fitment, SKUs and stock accuracy, the details a generic multi-channel tool treats as an afterthought."
-        />
+        <SectionHeading title="Everything it does" description="One login instead of a spreadsheet, a till, a website builder and an email tool." />
 
-        <div ref={ref} className="stagger mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((feature) => (
-            <div
-              key={feature.title}
-              className="lift-card group rounded-2xl border border-border bg-bg-2/40 p-6"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-accent-fg">
-                <feature.icon className="h-5.5 w-5.5" />
+        <div className="mt-12">
+          {FEATURE_GROUPS.map((group) => (
+            <div key={group.title} className="grid gap-6 border-t border-ink py-8 lg:grid-cols-[1fr_2.4fr] lg:gap-12">
+              <div>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-fg">{group.title}</h3>
+                <p className="mt-2 text-base text-fg-muted">{group.summary}</p>
               </div>
-              <h3 className="mt-5 text-base font-bold text-fg">{feature.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-fg-muted">{feature.description}</p>
+              <dl className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
+                {group.features.map((feature) => (
+                  <div key={feature.name}>
+                    <dt className="text-lg font-bold text-fg">{feature.name}</dt>
+                    <dd className="mt-1 text-base leading-relaxed text-fg-muted">{feature.detail}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
         </div>

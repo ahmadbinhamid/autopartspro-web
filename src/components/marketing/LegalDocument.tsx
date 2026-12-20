@@ -4,12 +4,9 @@ import { useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { LEGAL_CONTACT_EMAIL, LEGAL_LAST_UPDATED, type LegalDocumentContent } from "@/constants/legal";
-import { usePageMeta } from "@/hooks/usePageMeta";
 
 export function LegalDocument({ content }: { content: LegalDocumentContent }) {
-  usePageMeta({ title: content.title, description: content.metaDescription, path: content.path });
-
-  // Sections render after load, so the browser's own jump to #anchor misses.
+  // In dev, sections render after load, so the #anchor jump misses.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (id) document.getElementById(id)?.scrollIntoView();
@@ -33,7 +30,7 @@ export function LegalDocument({ content }: { content: LegalDocumentContent }) {
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[16rem_minmax(0,1fr)]">
           <nav aria-label="Contents" className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="text-xs font-bold tracking-[0.2em] text-accent uppercase">Contents</h2>
+            <h2 className="text-xs font-bold text-fg-muted">Contents</h2>
             <ol className="mt-4 space-y-2.5 border-l border-border">
               {content.sections.map((section) => (
                 <li key={section.id}>
@@ -52,7 +49,7 @@ export function LegalDocument({ content }: { content: LegalDocumentContent }) {
             {content.sections.map((section, index) => (
               <section key={section.id} id={section.id} className="scroll-mt-28">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-fg">
-                  <span className="mr-3 text-accent">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="mr-3 text-accent-strong">{String(index + 1).padStart(2, "0")}</span>
                   {section.heading}
                 </h2>
                 <div className="mt-4 space-y-4 text-base leading-relaxed text-fg-muted">
@@ -73,7 +70,7 @@ export function LegalDocument({ content }: { content: LegalDocumentContent }) {
 
             <div className="rounded-2xl border border-border bg-bg-2 p-6 text-sm leading-relaxed text-fg-muted">
               Questions about this page? Email{" "}
-              <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="font-semibold text-accent hover:underline">
+              <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="font-semibold text-accent-strong hover:underline">
                 {LEGAL_CONTACT_EMAIL}
               </a>
               .

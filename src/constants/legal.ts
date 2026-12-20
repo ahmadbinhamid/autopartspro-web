@@ -1,11 +1,11 @@
 // src/constants/legal.ts
 // Privacy Policy and Terms copy, rendered by LegalDocument.
 
+import { PRIVACY_PATH, TERMS_PATH } from "@/constants/paths";
+
 export const LEGAL_CONTACT_EMAIL = "admin.autopartspro@gmail.com";
 export const LEGAL_LAST_UPDATED = "17 October 2026";
 
-export const PRIVACY_PATH = "/privacy";
-export const TERMS_PATH = "/terms";
 // Meta's Data Deletion Instructions URL points at this privacy section.
 const DATA_DELETION_ANCHOR = "data-deletion";
 const DATA_DELETION_URL = `partsmanager.com.au${PRIVACY_PATH}#${DATA_DELETION_ANCHOR}`;
