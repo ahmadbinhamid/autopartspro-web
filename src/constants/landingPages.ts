@@ -204,5 +204,151 @@ export const LANDING_PAGES: LandingPageContent[] = [
         answer: "They pay by card at checkout and choose delivery or pickup. Calculated freight rates are available through Transdirect.",
       },
     ],
+  },  {
+    path: LANDING_PATHS.POS,
+    navLabel: "Car parts POS system",
+    title: "Car Parts POS System for Counter Sales",
+    description:
+      "A car parts POS system for counter, phone and email sales. Take cash, transfer or EFTPOS, send card payment links and email tax invoices from your stock.",
+    heading: "A point of sale built for selling car parts",
+    intro:
+      "Most parts are sold over the counter or on the phone. Parts Manager rings up the sale from your real stock, takes the payment and sends the invoice.",
+    scene: "sold",
+    sections: [
+      {
+        heading: "Ring up a sale in four steps",
+        body: [
+          "Add the parts, pick the customer, choose pickup or delivery, then take payment. The same screen works for a walk-in, a phone order or an email enquiry.",
+          "The part comes out of stock straight away, so it is no longer for sale on eBay or your website.",
+        ],
+        points: ["Record cash, bank transfer or EFTPOS", "Or send the customer a card payment link"],
+      },
+      {
+        heading: "Tax invoices without the paperwork",
+        body: [
+          "Every sale gets a tax invoice with your business details, your own invoice numbers and your bank details. Email it to the customer or print it.",
+        ],
+        points: ["Discounts and one-time discount codes", "Refund by invoice, by item or by amount, and put the part back in stock"],
+      },
+      {
+        heading: "Look after trade customers",
+        body: [
+          "Mechanics and workshops can have business accounts with payment terms. You are alerted when an invoice is overdue, so nothing slips.",
+          "Reports show sales by staff member, and can be emailed to you daily, weekly or monthly.",
+        ],
+        scene: "return",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is a car parts POS system?",
+        answer:
+          "It is the system you use to sell parts at the counter or over the phone: it finds the part, records the payment, prints or emails the tax invoice and takes the part out of stock. In Parts Manager it uses the same stock as your website and eBay.",
+      },
+      {
+        question: "Which payment methods can I record?",
+        answer: "Cash, bank transfer and EFTPOS. You can also send the customer a secure card payment link.",
+      },
+      {
+        question: "Can I give trade customers account terms?",
+        answer: "Yes. Business customers can have payment terms, and you get alerts for invoices that are overdue.",
+      },
+    ],
+  },
+  {
+    path: LANDING_PATHS.GOOGLE,
+    navLabel: "Sell car parts on Google",
+    title: "Sell Car Parts on Google Shopping",
+    description:
+      "List car parts on Google Shopping from your stock. Connect Google Merchant Center, map categories and keep prices and stock in step automatically.",
+    heading: "Put your parts in front of people searching on Google",
+    intro:
+      "When someone searches for a part, Google Shopping shows products with a photo and a price. Parts Manager sends your parts there from the stock you already keep.",
+    scene: "list",
+    sections: [
+      {
+        heading: "Connect once, then choose what to send",
+        body: [
+          "Connect your Google Merchant Center account, then send parts from their Sales channels tab. Your categories are matched to Google's product categories, once.",
+        ],
+        points: ["Use a different title, price, description or photos just for Google", "See which products are live and which need attention"],
+      },
+      {
+        heading: "Prices and stock stay correct",
+        body: [
+          "When a part sells at the counter, on eBay or on your website, its Google listing is updated. Shoppers are not sent to a part you no longer have.",
+        ],
+        scene: "sold",
+      },
+      {
+        heading: "Shoppers land on your own website",
+        body: [
+          "Google Shopping sends buyers to the part on your own store, where they pay you directly. Each part page shows the vehicles it fits, its condition and its warranty.",
+        ],
+        scene: "find",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need a Google Merchant Center account?",
+        answer: "Yes. You connect your own Merchant Center account, so the listings and the results belong to your business.",
+      },
+      {
+        question: "Can I send only some parts to Google?",
+        answer: "Yes. You choose which parts are sent, and you can change the title, price, description or photos for Google only.",
+      },
+      {
+        question: "What happens when a part sells?",
+        answer: "The stock count drops and Google is updated, the same as every other channel.",
+      },
+    ],
+  },
+  {
+    path: LANDING_PATHS.META,
+    navLabel: "Sell car parts on Facebook",
+    title: "Sell Car Parts on Facebook and Instagram",
+    description:
+      "Sell car parts on Facebook and Instagram Shops from your own stock. Connect your Meta catalog once and keep prices and stock in step with every channel.",
+    heading: "Sell car parts on Facebook and Instagram",
+    intro:
+      "Plenty of parts buyers scroll Facebook and Instagram. Parts Manager keeps your shop there filled with the parts you actually have.",
+    scene: "list",
+    sections: [
+      {
+        heading: "Your stock as a Meta catalog",
+        body: [
+          "Connect your Meta business catalog and send parts to it. Facebook and Instagram Shops show them with your photos, price and condition.",
+        ],
+        points: ["Categories follow Google's, or set your own", "Use a different title, price or photos just for Meta"],
+      },
+      {
+        heading: "No more sold parts still on show",
+        body: [
+          "When a part sells anywhere else, its Facebook and Instagram listing is updated, so you stop answering messages about parts that are gone.",
+        ],
+        scene: "sold",
+      },
+      {
+        heading: "One catalogue for every channel",
+        body: [
+          "The same part can be on eBay, Google Shopping, Facebook and Instagram, and your own website. You enter it once and choose where it is sold.",
+        ],
+        scene: "return",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need a Facebook business account?",
+        answer: "Yes. You connect your own Meta business catalog, which Facebook and Instagram Shops use.",
+      },
+      {
+        question: "Does it work for Instagram too?",
+        answer: "Yes. Facebook and Instagram Shops use the same catalog, so one connection covers both.",
+      },
+      {
+        question: "Will sold parts come down automatically?",
+        answer: "Yes. Every channel uses one stock count, so a sale anywhere updates your Meta catalog.",
+      },
+    ],
   },
 ];

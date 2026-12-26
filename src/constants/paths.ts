@@ -9,6 +9,9 @@ export const LANDING_PATHS = {
   INVENTORY: "/car-parts-inventory-software",
   EBAY: "/sell-car-parts-on-ebay",
   WEBSITE: "/car-parts-website",
+  POS: "/car-parts-pos-system",
+  GOOGLE: "/sell-car-parts-on-google-shopping",
+  META: "/sell-car-parts-on-facebook-instagram",
 } as const;
 
 export const MAKER = { name: "SoftwareTech", url: "https://softwaretech.com.au/" } as const;
