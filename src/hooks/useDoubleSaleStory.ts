@@ -1,15 +1,13 @@
 // src/hooks/useDoubleSaleStory.ts
-// Plays the double-sale story once visible; can be switched and replayed.
+// Steps both endings together once visible, so they can be compared.
 import { useCallback, useEffect, useState } from "react";
-import { SALE_STEP_MS, SALE_STORY } from "@/constants/doubleSale";
-import type { SaleMode } from "@/types/marketing";
+import { SALE_STEP_MS, SALE_STORY_STEPS } from "@/constants/doubleSale";
 
 const prefersStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function useDoubleSaleStory(started: boolean) {
-  const [mode, setMode] = useState<SaleMode>("separate");
   const [step, setStep] = useState(0);
-  const last = SALE_STORY[mode].length - 1;
+  const last = SALE_STORY_STEPS - 1;
 
   useEffect(() => {
     if (!started || step >= last) return;
@@ -17,10 +15,7 @@ export function useDoubleSaleStory(started: boolean) {
     return () => window.clearTimeout(timer);
   }, [started, step, last]);
 
-  const play = useCallback((next: SaleMode) => {
-    setMode(next);
-    setStep(0);
-  }, []);
+  const replay = useCallback(() => setStep(0), []);
 
-  return { mode, step, finished: step === last, current: SALE_STORY[mode][step], play };
+  return { step, finished: step === last, replay };
 }

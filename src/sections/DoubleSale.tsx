@@ -1,22 +1,16 @@
 import { RotateCcw } from "lucide-react";
 import { Alternator } from "@/components/doubleSale/Alternator";
-import { SaleLane } from "@/components/doubleSale/SaleLane";
+import { SaleStoryPanel } from "@/components/doubleSale/SaleStoryPanel";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { Segmented } from "@/components/ui/segmented";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SALE_MODES } from "@/constants/doubleSale";
+import { SALE_MODES, SALE_SETUP_CAPTION, SALE_STORY } from "@/constants/doubleSale";
 import { useDoubleSaleStory } from "@/hooks/useDoubleSaleStory";
 import { useInView } from "@/hooks/useInView";
 
-const LANES = [
-  { key: "ebay", name: "eBay" },
-  { key: "website", name: "Your website" },
-  { key: "counter", name: "Your counter" },
-] as const;
-
 export function DoubleSale() {
   const [ref, inView] = useInView();
-  const { mode, finished, current, play } = useDoubleSaleStory(inView);
+  const { step, finished, replay } = useDoubleSaleStory(inView);
 
   return (
     <section id="the-problem" className="bg-ink py-20 text-white sm:py-28">
@@ -26,32 +20,25 @@ export function DoubleSale() {
           title="One part, two buyers. Now what?"
           description="Used parts are usually one of a kind. If eBay, your website and your counter do not talk to each other, sooner or later you sell the same part twice."
         />
-        <div className="mt-10">
-          <Segmented label="Choose a setup" options={SALE_MODES} value={mode} onChange={play} />
+
+        <div className="mt-10 flex items-center gap-5">
+          <Alternator className="w-24 shrink-0 sm:w-28" />
+          <p className="text-lg font-semibold sm:text-xl">{SALE_SETUP_CAPTION}</p>
         </div>
 
-        <div ref={ref} className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:items-center lg:gap-16">
-          <Alternator className="mx-auto max-w-64 lg:max-w-sm" />
-          <ul className="space-y-3">
-            {LANES.map(({ key, name }) => (
-              <SaleLane key={key} channel={key} name={name} state={current.lanes[key]} />
-            ))}
-          </ul>
+        <div ref={ref} className="mt-8 grid gap-6 lg:grid-cols-2">
+          {SALE_MODES.map(({ value, label, ok }) => {
+            const story = SALE_STORY[value];
+            return <SaleStoryPanel key={value} label={label} ok={ok} step={story[Math.min(step, story.length - 1)]} />;
+          })}
         </div>
 
-        <div className="mt-8 flex min-h-20 flex-wrap items-center justify-between gap-4">
-          <p aria-live="polite" className="max-w-3xl text-xl leading-snug font-semibold sm:text-2xl">
-            {current.caption}
-          </p>
+        <div className="mt-6 flex min-h-11 justify-end">
           {finished ? (
-            <button
-              type="button"
-              onClick={() => play(mode)}
-              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-white/30 px-5 text-sm font-semibold hover:bg-white/10"
-            >
+            <Button type="button" variant="outlineInverted" size="sm" onClick={replay}>
               <RotateCcw className="h-4 w-4" />
               Play again
-            </button>
+            </Button>
           ) : null}
         </div>
       </Container>

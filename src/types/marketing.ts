@@ -27,6 +27,13 @@ export interface UtePart {
 }
 
 export type SaleMode = "separate" | "together";
+
+export interface SaleModeOption {
+  value: SaleMode;
+  label: string;
+  /** Whether this ending is the good one, for its colour. */
+  ok: boolean;
+}
 export type SaleLaneState = "listed" | "sold" | "soldTwice" | "outOfStock";
 
 export interface SaleStep {

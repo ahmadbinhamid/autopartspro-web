@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "outline";
+export type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "outline" | "outlineInverted";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
@@ -12,6 +12,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary: "border border-border bg-bg text-fg hover:bg-bg-2",
   ghost: "bg-transparent text-fg hover:bg-bg-2",
   outline: "border border-ink/40 bg-transparent text-ink hover:border-ink hover:bg-ink/5",
+  outlineInverted: "border border-ink-muted/40 bg-transparent text-white hover:border-ink-muted hover:bg-ink-2",
 };
 
 const sizes: Record<ButtonSize, string> = {
