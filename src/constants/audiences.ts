@@ -41,7 +41,7 @@ export const AUDIENCES: Audience[] = [
     key: "trade",
     label: "Trade supplier",
     intro: "Your regulars are workshops and panel shops who order on account.",
-    guide: { label: "More on parts inventory", path: LANDING_PATHS.INVENTORY },
+    guide: { label: "More on counter sales", path: LANDING_PATHS.POS },
     changes: [
       { today: "Quotes and invoices are typed up by hand.", after: "Create the order, email the invoice, send a payment link." },
       { today: "Nobody is sure who still owes you.", after: "Each business account shows its orders and what is unpaid." },

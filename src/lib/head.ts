@@ -1,5 +1,6 @@
 // src/lib/head.ts
 // Builds the <head> tags written into each prerendered page.
+import { LEGAL_CONTACT_EMAIL } from "@/constants/legal";
 import { MAKER } from "@/constants/paths";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants/seo";
 import type { PageMeta } from "@/types/marketing";
@@ -20,6 +21,8 @@ function siteSchema() {
       url: pageUrl("/"),
       logo: `${SITE_URL}/branding/logo-mark.png`,
       description: SITE_DESCRIPTION,
+      areaServed: { "@type": "Country", name: "Australia" },
+      contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: LEGAL_CONTACT_EMAIL, areaServed: "AU" },
     },
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: pageUrl("/"), inLanguage: "en-AU", publisher: organization },
     {
